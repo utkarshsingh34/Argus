@@ -1,6 +1,6 @@
-# Argus — Multi-Agent Research Pipeline
+# Argus - Multi-Agent Research Pipeline
 
-Argus is an autonomous research pipeline that accepts a natural language query, decomposes it into sub-queries, searches the web via DuckDuckGo, extracts and ranks content using BM25 and semantic deduplication, and synthesizes a cited research report through a local LLM. It minimizes LLM calls by performing rule-based preprocessing and only invoking the model for query decomposition (when needed) and final report synthesis.
+Named after Argus Panoptes, a many-eyed giant, Argus is an autonomous research pipeline that accepts a natural language query, decomposes it into sub-queries, searches the web via DuckDuckGo, extracts and ranks content using BM25 and semantic deduplication, and synthesizes a cited research report through a local LLM. It minimizes LLM calls by performing rule-based preprocessing and only invoking the model for query decomposition (when needed) and final report synthesis.
 
 ## Setup
 
