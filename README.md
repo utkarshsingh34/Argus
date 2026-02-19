@@ -46,15 +46,15 @@ python main.py "compare Python vs JavaScript for web development"
 ```bash
 pytest tests/ -v
 ```
-## Key design desicions
+## Some key design desicions
 
-- **Rule-based decomposition before LLM.** Complexity scoring + spaCy coherence eliminates an LLM round-trip on ~60% of queries, which matters because decomposition sits on the critical path before any search begins.
+- **Rule-based decomposition before LLM.** Complexity scoring together with the spaCy coherence eliminates an LLM round-trip on a LOT of queries. This matters a lot given that decomposition is the critical step of the piepline before any search begins.
 
-- **BM25 + semantic dedup before synthesis.** The LLM only sees 8 ranked, deduplicated sources — BM25 cuts noise cheaply, embeddings remove duplicates, keeping the synthesis prompt small and focused.
+- **BM25 + semantic dedup before synthesis.** The LLM only sees 8 ranked, deduplicated sources because BM25 cuts noise (cheaply) and embeddings help remove duplicates. This keeps the synthesis prompt small and focused.
 
-- **`run_in_executor` for sync parallelism.** Wraps blocking tool functions in a thread pool via `asyncio.gather` without rewriting them as async, keeping tools simple and testable while achieving true I/O parallelism.
+- **`run_in_executor` for sync parallelism.** Wraps blocking tool functions in a thread pool using `asyncio.gather` without rewriting them as async. In this way, we can keep tools simple and testable.
 
-- **SSE server bypasses the LangGraph orchestrator.** Calls each pipeline stage directly in an async generator, yielding an SSE event per stage — real-time streaming without hacking callbacks into LangGraph's state machine.
+- **SSE server bypasses the LangGraph orchestrator.** This calls each pipeline stage directly in an async generator which yields an SSE event per stage. This allows us to have real-time streaming without forcing any callbacks into LangGraph's state machine.
 
 ## Architecture
 
